@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dunmoor Hauling (sample site)</title>
+<meta name="description" content="A sample site for a made-up junk removal company. Load the truck and see the price.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="sample">Sample site by Vivaan Shah. Dunmoor Hauling, its prices and its dates are made up.</p>
+<header class="wrap top">
+  <a class="name" href="#load">Dunmoor Hauling</a>
+  <nav aria-label="Main"><a href="#prices">Prices</a><a href="#no">What we can’t take</a><a href="#day">Pick a day</a></nav>
+</header>
+<main>
+<section class="wrap hero" id="load">
+  <div class="head"><h1>Load the truck. See the price.</h1><p class="lead">You pay for the space your junk takes up.</p></div>
+  <div class="truck">
+    <div class="box"><div class="cargo" id="cargo" role="group" aria-label="In the truck. Press an item to take it out."></div></div>
+    <div class="cab"><i class="glass"></i><p aria-live="polite"><strong id="total"></strong><span id="share"></span></p></div>
+    <i class="wheel a"></i><i class="wheel b"></i><i class="wheel c"></i>
+  </div>
+  <div class="yard">
+    <div class="picks" id="picks" role="group" aria-label="Add junk"></div>
+    <div class="go"><a class="btn" href="#day">Pick a day</a><button type="button" class="plain" id="empty">Empty the truck</button></div>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="hint">Changed your mind? Press an item in the truck to take it out.</p>
+</section>
+<section class="paper" id="prices"><div class="wrap split">
+  <div><h2>One price for the space you fill</h2><p class="lead">Lifting, loading, sweeping up and dump fees are included.</p></div>
+  <ol class="rates" id="rates"></ol>
+</div></section>
+<section class="wrap split no" id="no">
+  <h2>What we can’t take</h2>
+  <div><p class="big">Paint, chemicals, fuel, asbestos, medical waste and anything that leaks.</p><p>Concrete, dirt and shingles are fine, but they’re priced by weight. Call us for those.</p></div>
+</section>
+<section class="red" id="day"><div class="wrap split">
+  <div><h2>Pick a day</h2><p class="lead" id="sum"></p></div>
+  <form id="book">
+    <fieldset><legend>Day</legend><div id="days"></div></fieldset>
+    <fieldset class="times"><legend>Arrival</legend><div>
+      <label><input type="radio" name="time" value="8 to 10 am" checked><span>8 to 10 am</span></label>
+      <label><input type="radio" name="time" value="noon to 2 pm"><span>Noon to 2 pm</span></label>
+      <label><input type="radio" name="time" value="3 to 5 pm"><span>3 to 5 pm</span></label></div></fieldset>
+    <button class="btn light" id="ask">Ask for this pickup</button>
+    <p id="done" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer class="wrap"><p>Dunmoor Hauling is a made-up company. Site designed and built by Vivaan Shah, with AI tools.</p><a href="#load">Back to the truck</a></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
