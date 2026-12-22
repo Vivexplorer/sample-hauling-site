@@ -34,11 +34,12 @@ const f=(d,o)=>d.toLocaleDateString('en-US',o);
 $('#days').innerHTML=days.map((d,i)=>`<label><input type="radio" name="day" value="${f(d,{weekday:'long',month:'long',day:'numeric'})}" ${i?'':'checked'}><span>${f(d,{weekday:'short'})}<em>${d.getDate()}</em>${f(d,{month:'short'})}</span></label>`).join('');
 $('#book').addEventListener('change',()=>$('#done').textContent='');
 $('#book').addEventListener('submit',e=>{e.preventDefault();const when=`${val('day')}, ${val('time')}`,out=$('#done');
- if(!EMAIL){out.textContent=`${when}. This is a sample, so nothing was booked. A real site would ask for your name and address here.`;return}
+ if(!EMAIL&&!PHONE){out.textContent=`${when}. This is a sample, so nothing was booked. A real site would ask for your name and address here.`;return}
  const text=`Hi, I'd like a pickup on ${when}.\n${$('#sum').textContent}\n\nName:\nAddress:\nPhone:`,mail=`mailto:${EMAIL}?subject=${encodeURIComponent('Pickup request, '+when)}&body=${encodeURIComponent(text)}`;
- out.textContent=`Your email app should open with ${when} filled in. Add your name and address, then press send. We book it when we reply. `;
+ const sms=`sms:${PHONE}?&body=${encodeURIComponent(text)}`,first=EMAIL?mail:sms;
+ out.textContent=`Your ${EMAIL?'email':'texting'} app should open with ${when} filled in. Add your name and address, then press send. We book it when we reply. `;
  const add=(t,u)=>{const l=document.createElement('a');l.href=u;l.textContent=t;out.append(l,' ')};
- add('Open the email again',mail);if(PHONE)add('Text it instead',`sms:${PHONE}?&body=${encodeURIComponent(text)}`);
- (window.openMail||(u=>location.href=u))(mail)});
+ add(EMAIL?'Open the email again':'Open the text again',first);if(EMAIL&&PHONE)add('Text it instead',sms);
+ (window.openMail||(u=>location.href=u))(first)});
 small.addEventListener('change',draw);
 load=ITEMS.flatMap(r=>Array.from({length:r[4]},()=>({k:r[0],u:++uid})));draw();

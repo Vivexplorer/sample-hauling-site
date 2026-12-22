@@ -9,5 +9,5 @@ const PRICES=[110,180,245,305,360,410,455,495];
 const FROM=false;                           // true writes "from $245"
 const CLOSED=[0];                           // days off: 0 Sunday to 6 Saturday
 const HOLIDAYS=['12-25','1-1'];             // month-day
-const EMAIL='';                             // where requests go; empty keeps the sample message
-const PHONE='';                             // optional, like '+15555550100'; adds a "Text it instead" link
+const EMAIL='';                             // requests go here by email. Leave both empty for the sample message
+const PHONE='';                             // or by text, like '+15555550100'. Works with or without EMAIL
